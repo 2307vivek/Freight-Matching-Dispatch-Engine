@@ -30,7 +30,9 @@ call is a cache miss that also populates Redis; a warm call is a true hit.
 | p50 | 34.5 ms | 2.1 ms |
 | p95 | 62.8 ms | 2.4 ms |
 | max | 152.5 ms | — |
-| SQL statements | 11 | 2 (cache lookup + epoch read) |
+| SQL statements | 11 | 0 |
+| Redis reads | 2 | 2 |
+| Redis writes | 1 | 0 |
 
 The p95 outlier comes from a shared local Redis/PostgreSQL and Python garbage
 collection on a laptop; the p50 is the more stable signal. The warm path is
