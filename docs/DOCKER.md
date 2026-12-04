@@ -94,6 +94,9 @@ docker compose --env-file .env.docker logs -f web worker beat
 docker compose --env-file .env.docker exec web python manage.py shell
 docker compose --env-file .env.docker exec web python manage.py createsuperuser
 
+# Open psql inside the database container
+docker compose --env-file .env.docker exec db psql -U freight -d freight_match
+
 # Re-run migrations manually
 docker compose --env-file .env.docker run --rm migrate
 
