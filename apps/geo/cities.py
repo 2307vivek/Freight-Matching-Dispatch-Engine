@@ -1,0 +1,68 @@
+"""A small reference set of US freight cities used for seeding and tests.
+
+Coordinates are city-centre approximations, which is sufficient for the
+distance model used by the scoring engine.
+"""
+
+CITIES: list[dict] = [
+    {"city": "Atlanta", "state": "GA", "lat": 33.7490, "lng": -84.3880},
+    {"city": "Augusta", "state": "GA", "lat": 33.4735, "lng": -82.0105},
+    {"city": "Baltimore", "state": "MD", "lat": 39.2904, "lng": -76.6122},
+    {"city": "Birmingham", "state": "AL", "lat": 33.5186, "lng": -86.8104},
+    {"city": "Boise", "state": "ID", "lat": 43.6150, "lng": -116.2023},
+    {"city": "Boston", "state": "MA", "lat": 42.3601, "lng": -71.0589},
+    {"city": "Buffalo", "state": "NY", "lat": 42.8864, "lng": -78.8784},
+    {"city": "Charlotte", "state": "NC", "lat": 35.2271, "lng": -80.8431},
+    {"city": "Chattanooga", "state": "TN", "lat": 35.0456, "lng": -85.3097},
+    {"city": "Chicago", "state": "IL", "lat": 41.8781, "lng": -87.6298},
+    {"city": "Cincinnati", "state": "OH", "lat": 39.1031, "lng": -84.5120},
+    {"city": "Cleveland", "state": "OH", "lat": 41.4993, "lng": -81.6944},
+    {"city": "Columbus", "state": "OH", "lat": 39.9612, "lng": -82.9988},
+    {"city": "Dallas", "state": "TX", "lat": 32.7767, "lng": -96.7970},
+    {"city": "Denver", "state": "CO", "lat": 39.7392, "lng": -104.9903},
+    {"city": "Des Moines", "state": "IA", "lat": 41.5868, "lng": -93.6250},
+    {"city": "Detroit", "state": "MI", "lat": 42.3314, "lng": -83.0458},
+    {"city": "El Paso", "state": "TX", "lat": 31.7619, "lng": -106.4850},
+    {"city": "Fresno", "state": "CA", "lat": 36.7378, "lng": -119.7871},
+    {"city": "Houston", "state": "TX", "lat": 29.7604, "lng": -95.3698},
+    {"city": "Indianapolis", "state": "IN", "lat": 39.7684, "lng": -86.1581},
+    {"city": "Jacksonville", "state": "FL", "lat": 30.3322, "lng": -81.6557},
+    {"city": "Kansas City", "state": "MO", "lat": 39.0997, "lng": -94.5786},
+    {"city": "Las Vegas", "state": "NV", "lat": 36.1699, "lng": -115.1398},
+    {"city": "Little Rock", "state": "AR", "lat": 34.7465, "lng": -92.2896},
+    {"city": "Los Angeles", "state": "CA", "lat": 34.0522, "lng": -118.2437},
+    {"city": "Louisville", "state": "KY", "lat": 38.2527, "lng": -85.7585},
+    {"city": "Memphis", "state": "TN", "lat": 35.1495, "lng": -90.0490},
+    {"city": "Miami", "state": "FL", "lat": 25.7617, "lng": -80.1918},
+    {"city": "Milwaukee", "state": "WI", "lat": 43.0389, "lng": -87.9065},
+    {"city": "Minneapolis", "state": "MN", "lat": 44.9778, "lng": -93.2650},
+    {"city": "Nashville", "state": "TN", "lat": 36.1627, "lng": -86.7816},
+    {"city": "New Orleans", "state": "LA", "lat": 29.9511, "lng": -90.0715},
+    {"city": "New York", "state": "NY", "lat": 40.7128, "lng": -74.0060},
+    {"city": "Newark", "state": "NJ", "lat": 40.7357, "lng": -74.1724},
+    {"city": "Oklahoma City", "state": "OK", "lat": 35.4676, "lng": -97.5164},
+    {"city": "Omaha", "state": "NE", "lat": 41.2565, "lng": -95.9345},
+    {"city": "Orlando", "state": "FL", "lat": 28.5383, "lng": -81.3792},
+    {"city": "Philadelphia", "state": "PA", "lat": 39.9526, "lng": -75.1652},
+    {"city": "Phoenix", "state": "AZ", "lat": 33.4484, "lng": -112.0740},
+    {"city": "Pittsburgh", "state": "PA", "lat": 40.4406, "lng": -79.9959},
+    {"city": "Portland", "state": "OR", "lat": 45.5152, "lng": -122.6784},
+    {"city": "Raleigh", "state": "NC", "lat": 35.7796, "lng": -78.6382},
+    {"city": "Richmond", "state": "VA", "lat": 37.5407, "lng": -77.4360},
+    {"city": "Salt Lake City", "state": "UT", "lat": 40.7608, "lng": -111.8910},
+    {"city": "San Antonio", "state": "TX", "lat": 29.4241, "lng": -98.4936},
+    {"city": "San Diego", "state": "CA", "lat": 32.7157, "lng": -117.1611},
+    {"city": "San Francisco", "state": "CA", "lat": 37.7749, "lng": -122.4194},
+    {"city": "Savannah", "state": "GA", "lat": 32.0809, "lng": -81.0912},
+    {"city": "Seattle", "state": "WA", "lat": 47.6062, "lng": -122.3321},
+    {"city": "Spokane", "state": "WA", "lat": 47.6588, "lng": -117.4260},
+    {"city": "St. Louis", "state": "MO", "lat": 38.6270, "lng": -90.1994},
+    {"city": "Tampa", "state": "FL", "lat": 27.9506, "lng": -82.4572},
+    {"city": "Tucson", "state": "AZ", "lat": 32.2226, "lng": -110.9747},
+    {"city": "Tulsa", "state": "OK", "lat": 36.1540, "lng": -95.9928},
+    {"city": "Virginia Beach", "state": "VA", "lat": 36.8529, "lng": -75.9780},
+]
+
+CITY_BY_STATE: dict[str, list[dict]] = {}
+for _c in CITIES:
+    CITY_BY_STATE.setdefault(_c["state"], []).append(_c)

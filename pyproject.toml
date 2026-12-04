@@ -1,0 +1,50 @@
+[project]
+name = "freight-match"
+version = "0.1.0"
+description = "Constraint-aware freight matching and dispatch optimisation service"
+requires-python = ">=3.13"
+dependencies = [
+    "celery[redis]>=5.7.0",
+    "django>=5.2,<5.3",
+    "django-environ>=0.14.0",
+    "django-filter>=26.2",
+    "djangorestframework>=3.18.3",
+    "djangorestframework-simplejwt>=5.5.1",
+    "drf-spectacular>=0.30.0",
+    "numpy>=2.5.5",
+    "psycopg[binary]>=3.3.9",
+    "redis>=8.2.0",
+    "scipy>=1.18.1",
+]
+
+[dependency-groups]
+dev = [
+    "django-debug-toolbar>=8.0.0",
+    "factory-boy>=3.3.3",
+    "freezegun>=1.5.5",
+    "hypothesis>=6.170.28",
+    "pytest>=9.2.0",
+    "pytest-django>=4.14.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py", "*_test.py"]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "perf: performance benchmarks (run with -m perf)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+exclude = [".venv", ".hypothesis", "**/migrations/*", "staticfiles"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "DJ"]
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
