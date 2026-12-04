@@ -11,10 +11,13 @@ dependencies = [
     "djangorestframework>=3.18.3",
     "djangorestframework-simplejwt>=5.5.1",
     "drf-spectacular>=0.30.0",
+    "faker>=37.0.0",
+    "gunicorn>=23.0.0",
     "numpy>=2.5.5",
     "psycopg[binary]>=3.3.9",
     "redis>=8.2.0",
     "scipy>=1.18.1",
+    "whitenoise>=6.9.0",
 ]
 
 [dependency-groups]

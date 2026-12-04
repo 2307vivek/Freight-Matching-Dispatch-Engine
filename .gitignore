@@ -11,6 +11,9 @@ media/
 
 # Environment
 .env
+.env.*
+!.env.example
+!.env.docker.example
 
 # Tooling
 .pytest_cache/

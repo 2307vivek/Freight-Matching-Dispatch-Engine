@@ -1,0 +1,36 @@
+# Version control
+.git
+.gitignore
+.gitattributes
+
+# Local environment and secrets (Compose injects .env.docker at runtime)
+.env
+.env.*
+
+# Python
+.venv
+__pycache__
+*.py[cod]
+*.egg-info
+
+# Tooling caches
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.hypothesis
+.coverage
+htmlcov
+*.log
+schema.yml
+
+# Local data and tooling
+_tools
+.pgdata
+staticfiles
+media
+
+# Not needed in the runtime image
+docs
+tests
+benchmarks
+README.md

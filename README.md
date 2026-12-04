@@ -134,15 +134,18 @@ original assignment on replay instead of creating a second row.
 ## Stack
 
 - Python 3.13, Django 5.2, Django REST Framework
-- PostgreSQL 17 (native binaries; PostgreSQL-only constraints and indexes)
+- PostgreSQL 17 (native binaries for local dev; `postgres:17-alpine` in Compose)
 - Redis 8 for cache + Celery broker/result backend
 - Celery for async optimisation, recommendation warming, and stale-load sweeps
 - `scipy` / `numpy` for the Hungarian solver
 - `drf-spectacular` for OpenAPI 3 + Swagger UI
+- Gunicorn + WhiteNoise for the container image
+- Docker Compose for a local production-style stack
 - `pytest`, `pytest-django`, `hypothesis`, `factory-boy`
 - `ruff` for linting
 
-There is **no deployment configuration** in scope; the project runs locally.
+The native `uv` setup is the primary development path; the Docker stack is
+optional and documented in [docs/DOCKER.md](docs/DOCKER.md).
 
 ---
 
@@ -198,6 +201,29 @@ uv run celery -A config beat -l info
 The codebase is intentionally usable without Celery: synchronous optimisation
 is the default, and `CELERY_TASK_ALWAYS_EAGER=True` makes tasks run inline in
 tests.
+
+### Docker
+
+A production-style Compose stack is included: PostgreSQL, Redis, Gunicorn,
+a Celery worker, and beat. Docker is optional and not required for local
+development.
+
+```bash
+cp .env.docker.example .env.docker
+# replace DJANGO_SECRET_KEY in .env.docker first
+docker compose --env-file .env.docker up --build -d
+
+# first run only: load the demo marketplace
+docker compose --env-file .env.docker run --rm web \
+  python manage.py seed_demo --reset
+
+curl http://localhost:8000/readyz
+```
+
+The `web` container waits for a one-shot `migrate` service, collects static
+files into WhiteNoise, then starts Gunicorn. Seed data is never created
+automatically. See [docs/DOCKER.md](docs/DOCKER.md) for logs, teardown,
+troubleshooting, and the production limitations of this local stack.
 
 ---
 
@@ -336,7 +362,9 @@ config/
   api_urls.py    router + auth + optimisation routes
 tests/           unit, property-based, service, API, concurrency, perf
 benchmarks/      reproducible benchmark + k6 smoke script
-docs/            architecture, performance, ADRs
+docs/            architecture, performance, Docker, ADRs
+Dockerfile       multi-stage Gunicorn image
+compose.yaml     Postgres, Redis, migrate, web, worker, beat
 ```
 
 ---
