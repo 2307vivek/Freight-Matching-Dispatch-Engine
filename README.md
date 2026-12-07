@@ -4,10 +4,6 @@ A constraint-aware freight marketplace backend: it ranks loads for each driver,
 explains every recommendation, and solves batch driver/load assignment as a
 global optimisation problem instead of a first-come-first-served free-for-all.
 
-Built as a portfolio project for backend / algorithmic-systems roles, with an
-emphasis on **explainable scoring**, **optimal assignment**, **transactional
-correctness**, and **measurable performance** rather than CRUD volume.
-
 ---
 
 ## What it does
